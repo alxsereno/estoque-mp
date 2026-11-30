@@ -98,3 +98,27 @@ lote e informa a quantidade → confirma.
 
 ## Suporte
 Em caso de dúvidas, consulte: **docs.railway.app**
+
+---
+
+## Conector MCP (consultas do Claude ao estoque, somente leitura)
+
+O sistema expõe o endpoint `POST /mcp` para o Claude consultar o estoque por conversa
+("o que vence essa semana?", "o que está abaixo do mínimo?", "pedidos atrasados"…).
+Nenhuma ferramenta grava no banco.
+
+**Ativar:** no Railway → serviço Node.js → Variables → crie `MCP_TOKEN` com um valor
+aleatório longo (sem ele o endpoint fica desligado). Depois do redeploy, use a URL:
+
+```
+https://estoque-mp-production.up.railway.app/mcp?token=SEU_MCP_TOKEN
+```
+
+(também aceita o header `Authorization: Bearer SEU_MCP_TOKEN`).
+
+**Ferramentas:** `posicao_estoque`, `lotes_a_vencer`, `estoque_abaixo_do_minimo`,
+`valor_estoque`, `movimentacoes`, `entradas_saidas_por_dia`, `pedidos_compra`,
+`detalhar_pedido`, `buscar_produto`.
+
+Arquivos novos/alterados: `mcp.js` (novo), `server.js` (2 linhas), `package.json`
+(dependências `@modelcontextprotocol/sdk` e `zod`).

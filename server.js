@@ -78,6 +78,9 @@ function requireGestor(req, res, next){
 }
 const ROLES_VALIDAS = ['admin','planejador','operador'];
 
+// Conector MCP (somente leitura) — ativa com a variável MCP_TOKEN. Ver mcp.js.
+require('./mcp')(app, pool);
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 // ═══════════════════════════════════════════════════════════
